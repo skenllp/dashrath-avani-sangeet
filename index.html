@@ -34,7 +34,7 @@
   
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Parisienne&family=Poppins:wght@200;300;400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Poppins:wght@200;300;400;500;600&display=swap"
     rel="stylesheet">
 
   <style>
@@ -50,6 +50,8 @@
       --olive-dark: #4B5536;
       --ink: #3A2F22;
       --ink-soft: #6b5f4c;
+      --venue-bright: #86600F;
+      --venue-name-bright: #5E7A1C;
       --line: rgba(179, 148, 80, 0.28);
       --glass: rgba(255, 253, 248, 0.55);
       --glass-strong: rgba(255, 253, 248, 0.72);
@@ -89,7 +91,8 @@
     }
 
     .script {
-      font-family: 'Parisienne', cursive;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
     }
 
     a {
@@ -1092,12 +1095,14 @@
     .event-venue {
       font-size: 14.5px;
       line-height: 1.7;
-      color: var(--ink);
+      color: var(--venue-bright);
+      font-weight: 500;
       margin-bottom: 18px;
     }
 
     .event-venue b {
-      color: var(--olive-dark);
+      color: var(--venue-name-bright);
+      font-weight: 600;
     }
 
     .event-actions {
@@ -2295,8 +2300,8 @@
       padding: 6px 14px; border-radius: 30px; margin-bottom: 10px;
     }
     .loc-when { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 4px; }
-    .loc-name { font-size: 28px; line-height: 1.2; color: var(--olive-dark); }
-    .loc-addr { font-size: 14.5px; line-height: 1.7; color: var(--ink); margin-bottom: 14px; }
+    .loc-name { font-size: 28px; line-height: 1.2; color: var(--venue-name-bright); }
+    .loc-addr { font-size: 14.5px; line-height: 1.7; color: var(--venue-bright); font-weight: 500; margin-bottom: 14px; }
     .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; align-items: center; }
     .loc-actions .btn { padding: 12px 22px; font-size: 12.5px; }
     .loc-soon { font-size: 13px; font-style: italic; color: var(--champagne-2); }
@@ -2373,7 +2378,7 @@
 
   <!-- ============ INTRO VIDEO (UNCHANGED) ============ -->
   <div id="intro-screen">
-    <video id="intro-video" src="intro.mp4" autoplay muted playsinline></video>
+    <video id="intro-video" src="intro.mp4?v=2" autoplay muted playsinline></video>
     <div id="intro-tap"></div>
     <button id="open-invitation">Open Invitation</button>
   </div>
@@ -2485,7 +2490,7 @@
         <div class="event-chapter" id="chapter-sangeet">
           <div class="event-video-wrap" onclick="goFullscreen(this)">
             <div class="video-inner">
-              <video class="event-video" src="sangeet.mp4" muted loop playsinline preload="none"></video>
+              <video class="event-video" src="sangeet.mp4?v=2" muted loop playsinline preload="none"></video>
               <div class="vignette"></div>
             </div>
             <div class="play-badge">▶</div>
@@ -2497,7 +2502,7 @@
             <div class="event-meta" id="sangeet-meta" hidden></div>
             <p class="event-desc">An evening of music, dance, laughter and unforgettable memories as we celebrate the
               beginning of our forever.</p>
-            <div class="event-venue"><b>Seagrove Villa – Mir Homestays</b><br>Beachfront Villa</div>
+            <div class="event-venue"><b>Seagrove Villa – Mir Homestays</b><br>Beachfront Villa<br>Kappad</div>
             <div class="event-actions">
               <a class="btn" id="sangeet-open-maps" target="_blank" rel="noopener" hidden>Open Maps</a>
               <a class="btn" id="sangeet-navigate" target="_blank" rel="noopener" hidden>Navigate →</a>
@@ -2647,12 +2652,12 @@
               <span class="loc-badge">Sangeet Night</span>
               <div class="loc-when" id="sangeet-loc-when">Date &amp; time to be announced</div>
               <h3 class="loc-name serif">Seagrove Villa</h3>
-              <div class="loc-addr">Mir Homestays<br>Beachfront Villa</div>
+              <div class="loc-addr">Mir Homestays<br>Beachfront Villa<br>Kappad</div>
               <div class="loc-actions">
                 <a class="btn solid" id="sangeet-loc-nav" target="_blank" rel="noopener" hidden>🧭 Get Directions</a>
                 <a class="btn" id="sangeet-loc-open" target="_blank" rel="noopener" hidden>📍 Open in Maps</a>
                 <button class="btn" id="sangeet-loc-share" hidden>↗ Share</button>
-                <button class="btn" onclick="copyAddress('Seagrove Villa, Mir Homestays (Beachfront Villa)')">⧉ Copy</button>
+                <button class="btn" onclick="copyAddress('Seagrove Villa, Mir Homestays (Beachfront Villa), Kappad')">⧉ Copy</button>
                 <span class="loc-soon" id="sangeet-loc-soon">Directions will be shared soon</span>
                 <img class="venue-qr" id="sangeet-loc-qr" alt="QR Sangeet venue" loading="lazy" hidden>
               </div>
@@ -3113,7 +3118,7 @@
       sangeet: {
         title: 'Dashrath & Avani — Sangeet Night',
         desc: 'An evening of music, dance and laughter',
-        loc: 'Seagrove Villa - Mir Homestays (Beachfront Villa)',
+        loc: 'Seagrove Villa - Mir Homestays (Beachfront Villa), Kappad',
         get date() { return EVENT_CONFIG.sangeet.date; },
         get start() { return EVENT_CONFIG.sangeet.start; },
         get end() { return EVENT_CONFIG.sangeet.end; }
